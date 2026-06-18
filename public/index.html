@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ofis Enleri 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --pembe-zemin: #F6C9D4;
+  --krem-panel: #F2EFE6;
+  --teal: #7FD0CC;
+  --pembe-baloncuk: #F3B6C6;
+  --sari: #F5D18A;
+  --metin: #1C1A19;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--metin);
+  background-color: #F9DBDF;
+  background-image: url('/arkaplan.svg');
+  background-repeat: repeat;
+  background-size: 320px auto;
+  background-attachment: fixed;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 16px;
+}
+.wrap { width: 100%; max-width: 420px; margin: 22px auto 70px; }
+.panel {
+  position: relative;
+  background: var(--krem-panel);
+  border: 6px solid var(--teal);
+  border-radius: 30px;
+  padding: 38px 22px 30px;
+  box-shadow: 0 10px 0 rgba(28,26,25,0.10), 0 20px 44px rgba(28,26,25,0.18);
+  min-height: 70vh;
+  display: flex; flex-direction: column;
+}
+.hidden { display: none !important; }
+/* pills */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; line-height: 1; white-space: nowrap;
+}
+.badge-sari { background: var(--sari); color: var(--metin); padding: 12px 26px; font-size: 19px; box-shadow: 0 4px 0 rgba(28,26,25,0.10); }
+.badge-pembe { background: var(--pembe-baloncuk); color: var(--metin); padding: 12px 26px; font-size: 22px; box-shadow: 0 4px 0 rgba(28,26,25,0.10); }
+.btn {
+  font-family: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  border: none; border-radius: 999px; cursor: pointer; line-height: 1;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.btn:active { transform: translateY(2px) scale(0.99); }
+.btn:hover { filter: brightness(1.06); }
+.btn:focus-visible { outline: 4px solid var(--teal); outline-offset: 3px; }
+.btn-basla { background: var(--pembe-baloncuk); color: var(--metin); font-size: 30px; padding: 20px 40px; box-shadow: 0 6px 0 rgba(28,26,25,0.14); }
+.btn-sari { background: var(--sari); color: var(--metin); font-size: 17px; padding: 14px 22px; box-shadow: 0 5px 0 rgba(28,26,25,0.12); min-height: 48px; }
+.btn-mini { background: var(--pembe-baloncuk); color: var(--metin); font-size: 15px; padding: 11px 24px; box-shadow: 0 4px 0 rgba(28,26,25,0.12); min-height: 44px; }
+.center { text-align: center; }
+.grow { flex: 1; }
+/* ---------- START ---------- */
+.trophy { font-size: 54px; text-align: center; margin-bottom: -16px; position: relative; z-index: 2; filter: drop-shadow(0 4px 4px rgba(28,26,25,0.2)); }
+.start-top { display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
+.start-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; margin-top: 15px; }
+.field { width: 100%; }
+.field label { display: block; text-align: center; font-weight: 700; text-transform: uppercase; font-size: 15px; margin-bottom: 26px; letter-spacing: 2px; }
+input.pill-input {
+  width: 100%; font-family: inherit; font-weight: 600; font-size: 18px; text-align: center;
+  color: #fff; background: var(--metin); border: none; border-radius: 999px;
+  padding: 16px 20px; outline: none; min-height: 54px;
+}
+input.pill-input::placeholder { color: rgba(255,255,255,0.55); }
+input.pill-input:focus-visible { outline: 4px solid var(--teal); outline-offset: 3px; }
+/* ---------- QUESTION ---------- */
+.q-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.q-count { font-weight: 700; opacity: 0.6; font-size: 15px; }
+.q-text {
+  font-weight: 700; font-size: 25px; line-height: 1.15; text-align: center;
+  margin: 18px 6px 26px; flex: 0 0 auto;
+  min-height: 96px; display: flex; align-items: center; justify-content: center;
+}
+.opt {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  font-family: inherit; font-weight: 700; font-size: 19px; text-align: left;
+  color: #fff; background: var(--metin); border: 3px solid transparent;
+  border-radius: 999px; padding: 16px 22px; margin-bottom: 14px; min-height: 58px;
+  cursor: pointer; transition: transform 0.08s ease;
+}
+.opt:active { transform: scale(0.99); }
+.opt:focus-visible { outline: 4px solid var(--teal); outline-offset: 3px; }
+.opt .key { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: var(--pembe-baloncuk); color: var(--metin); font-weight: 700; flex: 0 0 auto; }
+/* ---------- RESULTS ---------- */
+.res-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.res-q { font-weight: 700; font-size: 18px; text-align: center; margin: 16px 6px 22px; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+.res-rows { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+.res-row { display: flex; align-items: stretch; gap: 12px; }
+.res-key {
+  flex: 0 0 88px; background: var(--pembe-baloncuk); color: var(--metin);
+  border-radius: 999px; display: flex; align-items: center; gap: 8px;
+  padding: 0 16px; font-weight: 700; font-size: 16px; min-height: 54px;
+}
+.res-key .nm { font-size: 13px; font-weight: 600; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res-pct {
+  flex: 1; background: var(--teal); color: var(--metin); border: 3px solid transparent;
+  border-radius: 999px; display: flex; align-items: center; padding: 0 22px;
+  font-weight: 700; font-size: 24px; min-height: 54px;
+  transition: width 0.4s ease;
+}
+.res-row.win .res-pct { border-color: var(--metin); box-shadow: 0 0 0 1px var(--metin); }
+.res-row.win .res-pct::after { content: " 🏆"; margin-left: auto; font-size: 18px; }
+.res-foot { margin-top: auto; padding-top: 26px; display: flex; justify-content: flex-end; }
+/* ---------- DONE ---------- */
+.done-top { display: flex; justify-content: center; margin-top: 4px; }
+.cloud-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 0; }
+.cloud { position: relative; width: 100%; max-width: 320px; }
+.cloud svg { display: block; width: 100%; height: auto; }
+.cloud-inner {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 20% 16% 22%;
+}
+.quote-box {
+  background: var(--sari); color: var(--metin); border-radius: 16px;
+  padding: 16px 16px; font-weight: 700; font-size: 15px; line-height: 1.3;
+  text-align: center; box-shadow: 0 4px 0 rgba(28,26,25,0.12);
+}
+.done-foot { display: flex; justify-content: center; margin-top: 6px; }
+/* signature */
+.sig {
+  position: absolute; right: 16px; bottom: 12px;
+  color: var(--sari); font-weight: 700; font-size: 20px;
+  text-shadow: 0 1px 0 rgba(28,26,25,0.25);
+}
+@media (max-width: 360px) { .q-text { font-size: 22px; } .btn-basla { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+
+    <!-- ====== START ====== -->
+    <section id="s-start">
+      <div class="start-top">
+        <div class="trophy">🏆</div>
+        <div class="pill badge-sari">Ofis Enleri 2026</div>
+      </div>
+      <div class="start-mid">
+        <div class="field">
+          <label for="name">Kullanıcı Adı</label>
+          <input id="name" class="pill-input" maxlength="20" placeholder="adını yaz" autocomplete="off" />
+        </div>
+        <button class="btn btn-basla" id="btn-basla">Başla</button>
+      </div>
+    </section>
+
+    <!-- ====== QUESTION ====== -->
+    <section id="s-quiz" class="hidden">
+      <div class="q-head">
+        <div class="pill badge-sari" id="q-badge">1. Soru</div>
+        <div class="q-count"><span id="q-num">1</span>/12</div>
+      </div>
+      <div class="q-text" id="q-text">…</div>
+      <div id="q-opts"></div>
+    </section>
+
+    <!-- ====== RESULTS ====== -->
+    <section id="s-res" class="hidden">
+      <div class="res-head">
+        <div class="pill badge-sari" id="r-badge">1. Soru</div>
+      </div>
+      <div class="res-q" id="r-text">…</div>
+      <div class="res-rows" id="r-rows"></div>
+      <div class="res-foot">
+        <button class="btn btn-sari" id="btn-next">Sonraki Soru ➡️</button>
+      </div>
+    </section>
+
+    <!-- ====== DONE ====== -->
+    <section id="s-done" class="hidden">
+      <div class="done-top"><div class="pill badge-pembe">Tebrikler!</div></div>
+      <div class="cloud-wrap">
+        <div class="cloud">
+          <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M70 70
+              C70 40 110 28 132 44
+              C146 24 186 24 200 46
+              C228 36 262 54 256 84
+              C286 92 292 132 264 148
+              C276 176 246 204 216 194
+              C206 218 168 222 152 202
+              C132 220 96 214 90 186
+              C58 192 36 160 54 136
+              C30 122 34 82 70 70 Z"
+              fill="var(--krem-panel)" stroke="var(--teal)" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="110" cy="232" r="13" fill="var(--krem-panel)" stroke="var(--teal)" stroke-width="6"/>
+            <circle cx="84" cy="252" r="8" fill="var(--krem-panel)" stroke="var(--teal)" stroke-width="6"/>
+          </svg>
+          <div class="cloud-inner">
+            <div class="quote-box">“Bu sayfayı kapattığınız anda herkes yine aynı masalarda çalışmaya devam edecek.”</div>
+          </div>
+        </div>
+      </div>
+      <div class="done-foot"><button class="btn btn-mini" id="btn-again">Yeniden Oyna</button></div>
+    </section>
+
+    <div class="sig">EN♡</div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { q: "Ofisin kahkaha departmanı", A: "Hulusi", B: "Cem", C: "Nida" },
+  { q: "Ofis mesaiyisini yaşam tarzı yapan", A: "Sakine", B: "Yağmur Tokmak", C: "Ahmet" },
+  { q: "Ofiste çay akışını nakit akışından hızlı yöneten", A: "Özgür", B: "Ersin Hoca", C: "Tufan Bey" },
+  { q: "Ofiste en gözünden bir şey kaçmayan", A: "Münire Hanım", B: "Okan", C: "Hakan" },
+  { q: "Ofisin en sessiz ama etkili kişisi", A: "Selma Hanım", B: "Bekir", C: "Orhan" },
+  { q: "Ofisin en sağlıklı bilançosu", A: "Eylül", B: "Yasin", C: "Safiye Hanım" },
+  { q: "Ofisin en erkenci kuşu", A: "Aleyna", B: "Oğuz", C: "Enes" },
+  { q: "Ofiste en şarjı bitmeyen", A: "Ayşegül", B: "Nilsu", C: "Fadime Abla" },
+  { q: "Ofisin naziklik bakanı", A: "Ali Galip", B: "Anıl", C: "Yağmur Demir" },
+  { q: "Ofisin grip endeksi lideri", A: "Melisa", B: "Cansu", C: "Büşra" },
+  { q: 'Ofisin "Sanki hep buradaydı" kişisi', A: "Ömer", B: "Deniz", C: "Dilek" },
+  { q: "Ofisin en fanatik ve en Sivaslısı", A: "Güven Bey", B: "Yine Güven Bey", C: "Tabii ki Güven Bey" },
+];
+const KEYS = ["A", "B", "C"];
+
+const $ = (id) => document.getElementById(id);
+const screens = { start: $("s-start"), quiz: $("s-quiz"), res: $("s-res"), done: $("s-done") };
+function show(name) { for (const k in screens) screens[k].classList.toggle("hidden", k !== name); }
+
+let myName = "";
+let myAnswers = {};   // qi -> key (bu oturum)
+let qi = 0;           // soru index (quiz)
+let ri = 0;           // sonuç index
+let serverResults = null; // /results'tan gelen gerçek toplam
+
+// ---- START ----
+$("btn-basla").onclick = () => {
+  const n = $("name").value.trim();
+  if (!n) { $("name").focus(); $("name").placeholder = "önce isim yaz!"; return; }
+  myName = n; myAnswers = {}; qi = 0;
+  renderQuestion();
+  show("quiz");
+};
+$("name").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-basla").click(); });
+
+// ---- QUIZ ----
+function renderQuestion() {
+  const item = QUESTIONS[qi];
+  $("q-badge").textContent = (qi + 1) + ". Soru";
+  $("q-num").textContent = qi + 1;
+  $("q-text").textContent = item.q;
+  const box = $("q-opts"); box.innerHTML = "";
+  KEYS.forEach((k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="key">${k}</span><span>${item[k]}</span>`;
+    b.onclick = () => answer(k);
+    box.appendChild(b);
+  });
+}
+function answer(key) {
+  myAnswers[qi] = key;
+  if (qi < QUESTIONS.length - 1) { qi++; renderQuestion(); }
+  else submitAndShowResults();
+}
+
+// Oyu sunucuya gönder (ortak depo), sonra gerçek toplamı çek.
+async function submitAndShowResults() {
+  const opts = $("q-opts");
+  if (opts) opts.innerHTML = '<div style="text-align:center;font-weight:700;opacity:0.7;padding:20px;">Oylar gönderiliyor…</div>';
+  try {
+    await fetch("/api/vote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: myName, answers: myAnswers }),
+    });
+  } catch (e) { /* yine de sonuçları göstermeyi dene */ }
+  try {
+    const r = await fetch("/api/results");
+    const data = await r.json();
+    serverResults = data.perQuestion;
+  } catch (e) { serverResults = null; }
+  startResults();
+}
+
+// ---- RESULTS (soru soru) ----
+function startResults() { ri = 0; renderResult(); show("res"); }
+function renderResult() {
+  const r = (serverResults && serverResults[ri]) || { question: QUESTIONS[ri].q, totalVotes: 0, winnerKey: "A",
+    options: KEYS.map((k) => ({ key: k, label: QUESTIONS[ri][k], votes: 0, percent: 0 })) };
+  $("r-badge").textContent = (ri + 1) + ". Soru";
+  $("r-text").textContent = r.question;
+  const box = $("r-rows"); box.innerHTML = "";
+  r.options.forEach((o) => {
+    const win = o.key === r.winnerKey && r.totalVotes > 0;
+    const row = document.createElement("div");
+    row.className = "res-row" + (win ? " win" : "");
+    row.innerHTML =
+      `<div class="res-key"><span>${o.key}-</span><span class="nm">${o.label}</span></div>` +
+      `<div class="res-pct">%${o.percent}</div>`;
+    box.appendChild(row);
+  });
+  $("btn-next").textContent = ri >= QUESTIONS.length - 1 ? "Bitir 🏆" : "Sonraki Soru ➡️";
+}
+$("btn-next").onclick = () => {
+  if (ri < QUESTIONS.length - 1) { ri++; renderResult(); }
+  else show("done");
+};
+
+// ---- DONE ----
+$("btn-again").onclick = () => { $("name").value = ""; show("start"); $("name").focus(); };
+
+show("start");
+</script>
+</body>
+</html>
